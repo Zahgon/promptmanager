@@ -59,17 +59,7 @@ class PipelineResult:
 
     def to_processing_result(self) -> ProcessingResult:
         """Convert to standard ProcessingResult."""
-        return ProcessingResult(
-            original=self.input_text,
-            processed=self.output_text,
-            metadata={
-                "pipeline_success": self.success,
-                "steps_completed": len([s for s in self.step_results if s.success]),
-                "total_steps": len(self.step_results),
-                "total_duration_ms": self.total_duration_ms,
-                **self.metadata
-            }
-        )
+        pass
 
 
 class Pipeline:
@@ -207,13 +197,7 @@ class Pipeline:
         Returns:
             Self for chaining
         """
-        self._custom_handlers[name] = handler
-        self.steps.append(PipelineStep(
-            step_type=PipelineStepType.CUSTOM,
-            name=name,
-            config=kwargs
-        ))
-        return self
+        pass
 
     def on_error(self, action: str) -> "Pipeline":
         """
@@ -225,25 +209,15 @@ class Pipeline:
         Returns:
             Self for chaining
         """
-        if self.steps:
-            self.steps[-1].on_error = action
-        return self
+        pass
 
     def disable_step(self, step_name: str) -> "Pipeline":
         """Disable a step by name."""
-        for step in self.steps:
-            if step.name == step_name:
-                step.enabled = False
-                break
-        return self
+        pass
 
     def enable_step(self, step_name: str) -> "Pipeline":
         """Enable a step by name."""
-        for step in self.steps:
-            if step.name == step_name:
-                step.enabled = True
-                break
-        return self
+        pass
 
     # Execution
     async def run(
@@ -330,7 +304,7 @@ class Pipeline:
         context: Optional[Dict[str, Any]] = None
     ) -> PipelineResult:
         """Synchronous version of run."""
-        return asyncio.run(self.run(prompt, context))
+        pass
 
     async def _execute_step(
         self,
@@ -469,37 +443,15 @@ class Pipeline:
     # Pipeline info
     def list_steps(self) -> List[Dict[str, Any]]:
         """List all pipeline steps."""
-        return [
-            {
-                "name": step.name,
-                "type": step.step_type.value,
-                "enabled": step.enabled,
-                "config": step.config,
-                "on_error": step.on_error
-            }
-            for step in self.steps
-        ]
+        pass
 
     def clear(self) -> "Pipeline":
         """Clear all steps."""
-        self.steps = []
-        return self
+        pass
 
     def clone(self) -> "Pipeline":
         """Create a copy of this pipeline."""
-        new_pipeline = Pipeline(llm_provider=self.llm_provider)
-        new_pipeline.steps = [
-            PipelineStep(
-                step_type=s.step_type,
-                name=s.name,
-                config=s.config.copy(),
-                enabled=s.enabled,
-                on_error=s.on_error
-            )
-            for s in self.steps
-        ]
-        new_pipeline._custom_handlers = self._custom_handlers.copy()
-        return new_pipeline
+        pass
 
 
 # Pre-built pipeline templates

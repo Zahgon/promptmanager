@@ -109,10 +109,7 @@ class IntentDetector:
 
     def _compile_patterns(self) -> None:
         """Pre-compile regex patterns for efficiency."""
-        self._compiled_patterns = {
-            intent: [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in patterns]
-            for intent, patterns in self.INTENT_PATTERNS.items()
-        }
+        pass
 
     def detect(self, prompt: str) -> IntentDetectionResult:
         """
@@ -280,4 +277,4 @@ Reply with ONLY the category name:"""
         prompts: List[str]
     ) -> List[IntentDetectionResult]:
         """Detect intent for multiple prompts."""
-        return [self.detect(p) for p in prompts]
+        pass

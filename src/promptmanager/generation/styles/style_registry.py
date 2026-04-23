@@ -53,70 +53,11 @@ class StyleRegistry:
 
     def _load_builtin_styles(self) -> None:
         """Load built-in style definitions."""
-
-        # Zero-shot: Direct instruction without examples
-        self.register_style(StyleDefinition(
-            name="Zero-Shot",
-            style=PromptStyle.ZERO_SHOT,
-            template_name="zero_shot.j2",
-            description="Direct task instruction without examples",
-            best_for=[
-                "simple_qa", "summarization", "translation",
-                "sentiment_analysis", "classification", "extraction"
-            ],
-            complexity_range=(0.0, 0.5),
-            requires_examples=False,
-            default_params={}
-        ))
-
-        # Few-shot: Learning from examples
-        self.register_style(StyleDefinition(
-            name="Few-Shot",
-            style=PromptStyle.FEW_SHOT,
-            template_name="few_shot.j2",
-            description="Task with examples for in-context learning",
-            best_for=[
-                "classification", "formatting", "transformation",
-                "pattern_matching", "data_extraction", "style_transfer"
-            ],
-            complexity_range=(0.2, 0.8),
-            requires_examples=True,
-            default_params={"examples": []}
-        ))
-
-        # Chain-of-thought: Step-by-step reasoning
-        self.register_style(StyleDefinition(
-            name="Chain of Thought",
-            style=PromptStyle.CHAIN_OF_THOUGHT,
-            template_name="chain_of_thought.j2",
-            description="Step-by-step reasoning for complex tasks",
-            best_for=[
-                "reasoning", "math", "complex_qa", "analysis",
-                "problem_solving", "debugging", "planning"
-            ],
-            complexity_range=(0.5, 1.0),
-            requires_examples=False,
-            default_params={}
-        ))
-
-        # Code generation: Structured for coding tasks
-        self.register_style(StyleDefinition(
-            name="Code Generation",
-            style=PromptStyle.CODE_GENERATION,
-            template_name="code_generation.j2",
-            description="Structured prompt for code generation",
-            best_for=[
-                "code_generation", "code_review", "debugging",
-                "refactoring", "api_design", "testing"
-            ],
-            complexity_range=(0.3, 1.0),
-            requires_examples=False,
-            default_params={"language": "Python"}
-        ))
+        pass
 
     def register_style(self, definition: StyleDefinition) -> None:
         """Register a style definition."""
-        self.styles[definition.style] = definition
+        pass
 
     def get_style(self, style: PromptStyle) -> Optional[StyleDefinition]:
         """Get a style definition by enum."""
@@ -124,8 +65,7 @@ class StyleRegistry:
 
     def get_template_for_style(self, style: PromptStyle) -> Optional[str]:
         """Get the template name for a style."""
-        definition = self.styles.get(style)
-        return definition.template_name if definition else None
+        pass
 
     def recommend_style(
         self,

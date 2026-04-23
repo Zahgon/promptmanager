@@ -18,15 +18,7 @@ class LLMConfig:
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
-        return {
-            "model": self.model,
-            "api_key": self.api_key,
-            "base_url": self.base_url,
-            "temperature": self.temperature,
-            "max_tokens": self.max_tokens,
-            "timeout": self.timeout,
-            **self.extra
-        }
+        pass
 
 
 @dataclass
@@ -41,15 +33,15 @@ class LLMResponse:
 
     @property
     def prompt_tokens(self) -> int:
-        return self.usage.get("prompt_tokens", 0)
+        pass
 
     @property
     def completion_tokens(self) -> int:
-        return self.usage.get("completion_tokens", 0)
+        pass
 
     @property
     def total_tokens(self) -> int:
-        return self.usage.get("total_tokens", 0)
+        pass
 
 
 class LLMProvider(ABC):
@@ -127,7 +119,7 @@ class LLMProvider(ABC):
     @property
     def model_name(self) -> str:
         """Return the current model name."""
-        return self.config.model
+        pass
 
     async def complete_text(self, prompt: str, **kwargs) -> str:
         """

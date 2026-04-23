@@ -68,43 +68,10 @@ async def validate_prompt(request: ValidateRequest) -> ValidateResponse:
 @router.get("/rules")
 async def list_validation_rules() -> dict:
     """List all available validation rules."""
-    try:
-        validator = PromptValidator()
-        rules = validator.list_rules()
-
-        return {
-            "rules": rules,
-            "total": len(rules)
-        }
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    pass
 
 
 @router.get("/categories")
 async def list_validation_categories() -> dict:
     """List all validation categories."""
-    return {
-        "categories": [
-            {
-                "name": "security",
-                "description": "Security checks: injection patterns, PII, API keys"
-            },
-            {
-                "name": "structure",
-                "description": "Structural checks: length, emptiness, brackets"
-            },
-            {
-                "name": "content",
-                "description": "Content checks: template variables, completeness"
-            },
-            {
-                "name": "quality",
-                "description": "Quality checks: clear instructions, best practices"
-            },
-            {
-                "name": "format",
-                "description": "Format checks: whitespace, punctuation"
-            }
-        ]
-    }
+    pass

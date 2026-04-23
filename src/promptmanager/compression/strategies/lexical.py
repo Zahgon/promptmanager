@@ -141,28 +141,7 @@ class LexicalCompressor(CompressionStrategy):
 
     def estimate_compression_ratio(self, text: str) -> float:
         """Estimate achievable compression ratio."""
-        words = text.lower().split()
-        if not words:
-            return 1.0
-
-        # Count removable stopwords
-        removable = sum(
-            1 for w in words
-            if w in self.SAFE_STOPWORDS
-            and w not in self.PROTECTED_WORDS
-        )
-
-        # Estimate ~50% of stopwords can be safely removed
-        stopword_reduction = (removable / len(words)) * 0.5
-
-        # Estimate 5-10% from phrase abbreviations
-        phrase_reduction = 0.07
-
-        # Estimate 3-5% from whitespace/punctuation
-        whitespace_reduction = 0.04
-
-        total_reduction = stopword_reduction + phrase_reduction + whitespace_reduction
-        return max(0.5, 1 - total_reduction)  # Cap at 50% reduction
+        pass
 
     def _normalize_whitespace(self, text: str) -> str:
         """Normalize all whitespace to single spaces."""

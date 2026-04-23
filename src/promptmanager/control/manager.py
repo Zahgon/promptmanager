@@ -100,32 +100,7 @@ class PromptControlManager:
         Raises:
             ValueError: If validation fails and allow_invalid_prompts is False
         """
-        should_validate = validate if validate is not None else self.config.validation_on_create
-
-        if should_validate:
-            validation = self.validator.validate(content)
-            if not validation.is_valid and not self.config.allow_invalid_prompts:
-                errors = [i.message for i in validation.errors]
-                raise ValueError(f"Prompt validation failed: {'; '.join(errors)}")
-
-        version = self.versioning.create_prompt(
-            prompt_id=prompt_id,
-            name=name,
-            content=content,
-            description=description,
-            tags=tags,
-            metadata=metadata
-        )
-
-        return ManagedPrompt(
-            prompt_id=prompt_id,
-            name=name,
-            content=content,
-            version=version.version_number,
-            status=version.status,
-            tags=tags or [],
-            metadata=metadata or {}
-        )
+        pass
 
     def update_prompt(
         self,
@@ -148,32 +123,7 @@ class PromptControlManager:
         Returns:
             ManagedPrompt with new version
         """
-        should_validate = validate if validate is not None else self.config.auto_validate
-
-        if should_validate:
-            validation = self.validator.validate(content)
-            if not validation.is_valid and not self.config.allow_invalid_prompts:
-                errors = [i.message for i in validation.errors]
-                raise ValueError(f"Prompt validation failed: {'; '.join(errors)}")
-
-        version = self.versioning.create_version(
-            prompt_id=prompt_id,
-            content=content,
-            description=description,
-            auto_activate=auto_activate
-        )
-
-        history = self.versioning.get_history(prompt_id)
-
-        return ManagedPrompt(
-            prompt_id=prompt_id,
-            name=history.name if history else prompt_id,
-            content=content,
-            version=version.version_number,
-            status=version.status,
-            tags=history.tags if history else [],
-            metadata=version.metadata
-        )
+        pass
 
     def get_prompt(
         self,
@@ -190,21 +140,7 @@ class PromptControlManager:
         Returns:
             ManagedPrompt or None if not found
         """
-        prompt_version = self.versioning.get_version(prompt_id, version)
-        if not prompt_version:
-            return None
-
-        history = self.versioning.get_history(prompt_id)
-
-        return ManagedPrompt(
-            prompt_id=prompt_id,
-            name=history.name if history else prompt_id,
-            content=prompt_version.content,
-            version=prompt_version.version_number,
-            status=prompt_version.status,
-            tags=history.tags if history else [],
-            metadata=prompt_version.metadata
-        )
+        pass
 
     def get_content(
         self,
@@ -212,7 +148,7 @@ class PromptControlManager:
         version: Optional[int] = None
     ) -> Optional[str]:
         """Get just the prompt content."""
-        return self.versioning.get_content(prompt_id, version)
+        pass
 
     def activate_version(
         self,
@@ -231,31 +167,7 @@ class PromptControlManager:
         Returns:
             ManagedPrompt with activated version
         """
-        # Get content for validation
-        prompt_version = self.versioning.get_version(prompt_id, version)
-        if not prompt_version:
-            raise ValueError(f"Version {version} not found for prompt '{prompt_id}'")
-
-        should_validate = validate if validate is not None else self.config.validation_on_activate
-
-        if should_validate:
-            validation = self.validator.validate(prompt_version.content)
-            if not validation.is_valid and not self.config.allow_invalid_prompts:
-                errors = [i.message for i in validation.errors]
-                raise ValueError(f"Cannot activate invalid prompt: {'; '.join(errors)}")
-
-        activated = self.versioning.activate_version(prompt_id, version)
-        history = self.versioning.get_history(prompt_id)
-
-        return ManagedPrompt(
-            prompt_id=prompt_id,
-            name=history.name if history else prompt_id,
-            content=activated.content,
-            version=activated.version_number,
-            status=activated.status,
-            tags=history.tags if history else [],
-            metadata=activated.metadata
-        )
+        pass
 
     def list_prompts(self, tag: Optional[str] = None) -> List[Dict[str, Any]]:
         """
@@ -267,29 +179,24 @@ class PromptControlManager:
         Returns:
             List of prompt summaries
         """
-        prompts = self.versioning.list_prompts()
-
-        if tag:
-            prompts = [p for p in prompts if tag in p.get("tags", [])]
-
-        return prompts
+        pass
 
     def delete_prompt(self, prompt_id: str) -> bool:
         """Delete a prompt and all its versions."""
-        return self.versioning.delete_prompt(prompt_id)
+        pass
 
     def tag_prompt(self, prompt_id: str, tags: List[str]) -> None:
         """Add tags to a prompt."""
-        self.versioning.tag_prompt(prompt_id, tags)
+        pass
 
     def search_by_tag(self, tag: str) -> List[str]:
         """Find prompts with a specific tag."""
-        return self.versioning.search_by_tag(tag)
+        pass
 
     # Version History
     def get_history(self, prompt_id: str) -> Optional[PromptHistory]:
         """Get full version history."""
-        return self.versioning.get_history(prompt_id)
+        pass
 
     def compare_versions(
         self,
@@ -298,7 +205,7 @@ class PromptControlManager:
         version_b: int
     ) -> Dict[str, Any]:
         """Compare two versions of a prompt."""
-        return self.versioning.compare_versions(prompt_id, version_a, version_b)
+        pass
 
     # Validation
     def validate_prompt(
@@ -333,21 +240,7 @@ class PromptControlManager:
         Returns:
             ValidationResult
         """
-        content = self.get_content(prompt_id, version)
-        if not content:
-            from .validation import ValidationIssue
-            return ValidationResult(
-                is_valid=False,
-                issues=[ValidationIssue(
-                    rule_name="exists",
-                    message=f"Prompt '{prompt_id}' not found",
-                    severity=ValidationSeverity.ERROR,
-                    category=ValidationCategory.STRUCTURE
-                )],
-                score=0.0
-            )
-
-        return self.validator.validate(content)
+        pass
 
     # Template Library
     def register_template(self, name: str, content: str) -> None:
@@ -358,12 +251,7 @@ class PromptControlManager:
             name: Template name
             content: Template content
         """
-        # Validate template
-        if self.config.auto_validate:
-            # Don't fail on templates with placeholders
-            pass
-
-        self._template_library[name] = content
+        pass
 
     def get_template(self, name: str) -> Optional[str]:
         """Get a template from the library."""
@@ -396,24 +284,7 @@ class PromptControlManager:
         Returns:
             ManagedPrompt
         """
-        template = self._template_library.get(template_name)
-        if not template:
-            raise ValueError(f"Template '{template_name}' not found")
-
-        # Simple variable substitution
-        content = template
-        for key, value in variables.items():
-            content = content.replace(f"{{{{{key}}}}}", str(value))
-            content = content.replace(f"${{{key}}}", str(value))
-
-        return self.create_prompt(
-            prompt_id=prompt_id,
-            name=name,
-            content=content,
-            description=description,
-            tags=tags,
-            metadata={"template": template_name, "variables": variables}
-        )
+        pass
 
     # Export/Import
     def export_prompt(self, prompt_id: str, include_history: bool = False) -> Dict[str, Any]:
@@ -427,21 +298,7 @@ class PromptControlManager:
         Returns:
             Export dictionary
         """
-        history = self.versioning.get_history(prompt_id)
-        if not history:
-            raise ValueError(f"Prompt '{prompt_id}' not found")
-
-        if include_history:
-            return history.to_dict()
-
-        active = history.get_active_version()
-        return {
-            "prompt_id": history.prompt_id,
-            "name": history.name,
-            "content": active.content if active else "",
-            "tags": history.tags,
-            "metadata": history.metadata,
-        }
+        pass
 
     def import_prompt(
         self,
@@ -458,40 +315,7 @@ class PromptControlManager:
         Returns:
             ManagedPrompt
         """
-        prompt_id = data["prompt_id"]
-
-        # Check if exists
-        existing = self.versioning.get_history(prompt_id)
-        if existing and not overwrite:
-            raise ValueError(f"Prompt '{prompt_id}' already exists")
-
-        if existing:
-            self.versioning.delete_prompt(prompt_id)
-
-        # Check if full history or single prompt
-        if "versions" in data:
-            # Full history import
-            history = PromptHistory.from_dict(data)
-            self.versioning.backend.save(history)
-            active = history.get_active_version()
-            return ManagedPrompt(
-                prompt_id=history.prompt_id,
-                name=history.name,
-                content=active.content if active else "",
-                version=active.version_number if active else 0,
-                status=active.status if active else VersionStatus.DRAFT,
-                tags=history.tags,
-                metadata=history.metadata
-            )
-        else:
-            # Single prompt import
-            return self.create_prompt(
-                prompt_id=prompt_id,
-                name=data.get("name", prompt_id),
-                content=data["content"],
-                tags=data.get("tags", []),
-                metadata=data.get("metadata", {})
-            )
+        pass
 
 
 # Convenience function

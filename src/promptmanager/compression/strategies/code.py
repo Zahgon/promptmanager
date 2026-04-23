@@ -88,46 +88,7 @@ class CodeCompressor(CompressionStrategy):
 
     def estimate_compression_ratio(self, text: str) -> float:
         """Estimate achievable compression ratio for code."""
-        lines = text.split('\n')
-        total_lines = len(lines)
-
-        if total_lines == 0:
-            return 1.0
-
-        comment_lines = 0
-        empty_lines = 0
-        docstring_lines = 0
-        in_docstring = False
-
-        for line in lines:
-            stripped = line.strip()
-
-            if not stripped:
-                empty_lines += 1
-                continue
-
-            # Count single-line comments
-            if stripped.startswith('#') or stripped.startswith('//'):
-                comment_lines += 1
-                continue
-
-            # Track docstrings
-            if '"""' in stripped or "'''" in stripped:
-                in_docstring = not in_docstring
-                docstring_lines += 1
-            elif in_docstring:
-                docstring_lines += 1
-
-        # Estimate reduction
-        removable = (
-            comment_lines * 0.8 +
-            empty_lines * 0.5 +
-            docstring_lines * 0.3
-        )
-
-        reduction = removable / total_lines if total_lines > 0 else 0
-
-        return max(0.5, 1 - reduction)
+        pass
 
     def _detect_language(self, text: str) -> str:
         """Detect programming language from code patterns."""
@@ -214,19 +175,7 @@ class CodeCompressor(CompressionStrategy):
         """Compress Python docstrings."""
 
         def compress_match(match):
-            quote = match.group(1)
-            content = match.group(2)
-
-            if config.aggressive_mode:
-                # Extract first sentence only
-                lines = content.strip().split('\n')
-                first_line = lines[0].strip() if lines else ""
-                # Truncate long first lines
-                if len(first_line) > 80:
-                    first_line = first_line[:77] + "..."
-                return f'{quote}{first_line}{quote}'
-
-            return match.group(0)
+            pass
 
         # Match triple-quoted strings
         pattern = r'(\"\"\"|\'\'\')([\s\S]*?)\1'

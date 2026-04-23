@@ -295,12 +295,11 @@ class PromptEnhancer:
         Returns:
             Enhanced prompt string
         """
-        result = await self.enhance(prompt, mode=EnhancementMode.RULES_ONLY)
-        return result.enhanced_prompt
+        pass
 
     def quick_enhance_sync(self, prompt: str) -> str:
         """Synchronous version of quick_enhance."""
-        return asyncio.run(self.quick_enhance(prompt))
+        pass
 
     async def analyze(self, prompt: str) -> Dict[str, Any]:
         """
@@ -348,15 +347,15 @@ class PromptEnhancer:
 
     def analyze_sync(self, prompt: str) -> Dict[str, Any]:
         """Synchronous version of analyze."""
-        return asyncio.run(self.analyze(prompt))
+        pass
 
     def add_custom_rule(self, rule: TransformationRule) -> None:
         """Add a custom transformation rule."""
-        self.rule_engine.add_rule(rule)
+        pass
 
     def list_rules(self) -> List[Dict[str, Any]]:
         """List all available transformation rules."""
-        return self.rule_engine.list_rules()
+        pass
 
     def set_level(self, level: EnhancementLevel) -> None:
         """Change the enhancement level."""
@@ -366,7 +365,7 @@ class PromptEnhancer:
 
     def set_mode(self, mode: EnhancementMode) -> None:
         """Change the enhancement mode."""
-        self.config.mode = mode
+        pass
 
     # Private methods
     async def _detect_intent(self, prompt: str) -> IntentDetectionResult:

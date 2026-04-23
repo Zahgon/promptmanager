@@ -112,5 +112,4 @@ def get_settings() -> Settings:
 
 def reload_settings() -> Settings:
     """Reload settings (clears cache)."""
-    get_settings.cache_clear()
-    return get_settings()
+    pass

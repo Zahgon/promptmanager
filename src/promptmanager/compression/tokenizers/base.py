@@ -64,10 +64,7 @@ class TokenCounter(ABC):
         Returns:
             Truncated text
         """
-        tokens = self.encode(text)
-        if len(tokens) <= max_tokens:
-            return text
-        return self.decode(tokens[:max_tokens])
+        pass
 
     def truncate_to_fit(
         self,
@@ -86,19 +83,7 @@ class TokenCounter(ABC):
         Returns:
             Truncated text with suffix if needed
         """
-        tokens = self.encode(text)
-        if len(tokens) <= max_tokens:
-            return text
-
-        # Reserve tokens for suffix
-        suffix_tokens = self.count(suffix)
-        available = max_tokens - suffix_tokens
-
-        if available <= 0:
-            return suffix
-
-        truncated = self.decode(tokens[:available])
-        return truncated + suffix
+        pass
 
     def split_by_tokens(
         self,
@@ -117,24 +102,7 @@ class TokenCounter(ABC):
         Returns:
             List of text chunks
         """
-        tokens = self.encode(text)
-
-        if len(tokens) <= chunk_size:
-            return [text]
-
-        chunks = []
-        start = 0
-
-        while start < len(tokens):
-            end = start + chunk_size
-            chunk_tokens = tokens[start:end]
-            chunks.append(self.decode(chunk_tokens))
-
-            start = end - overlap
-            if start >= len(tokens):
-                break
-
-        return chunks
+        pass
 
 
 class SimpleTokenCounter(TokenCounter):
@@ -178,7 +146,4 @@ class SimpleTokenCounter(TokenCounter):
 
     def truncate(self, text: str, max_tokens: int) -> str:
         """Truncate based on character approximation."""
-        max_chars = int(max_tokens * self.chars_per_token)
-        if len(text) <= max_chars:
-            return text
-        return text[:max_chars]
+        pass

@@ -32,16 +32,12 @@ class Message:
 
     def to_dict(self) -> Dict[str, str]:
         """Convert to dictionary format for LLM APIs."""
-        return {"role": self.role.value, "content": self.content}
+        pass
 
     @classmethod
     def from_dict(cls, data: Dict[str, str]) -> "Message":
         """Create from dictionary format."""
-        return cls(
-            role=PromptRole(data["role"]),
-            content=data["content"],
-            metadata=data.get("metadata", {})
-        )
+        pass
 
 
 @dataclass
@@ -74,48 +70,30 @@ class Prompt:
     @classmethod
     def from_messages(cls, messages: List[Dict[str, str]]) -> "Prompt":
         """Create from list of message dictionaries (OpenAI format)."""
-        return cls(messages=[Message.from_dict(m) for m in messages])
+        pass
 
     @property
     def text(self) -> str:
         """Get concatenated text content from all messages."""
-        return "\n\n".join(m.content for m in self.messages)
+        pass
 
     @property
     def user_content(self) -> str:
         """Get content from user messages only."""
-        return "\n\n".join(
-            m.content for m in self.messages
-            if m.role == PromptRole.USER
-        )
+        pass
 
     @property
     def system_content(self) -> Optional[str]:
         """Get system message content if present."""
-        for m in self.messages:
-            if m.role == PromptRole.SYSTEM:
-                return m.content
-        return None
+        pass
 
     def to_openai_format(self) -> List[Dict[str, str]]:
         """Convert to OpenAI message format."""
-        return [m.to_dict() for m in self.messages]
+        pass
 
     def to_anthropic_format(self) -> Dict[str, Any]:
         """Convert to Anthropic message format."""
-        system = None
-        messages = []
-
-        for m in self.messages:
-            if m.role == PromptRole.SYSTEM:
-                system = m.content
-            else:
-                messages.append(m.to_dict())
-
-        result = {"messages": messages}
-        if system:
-            result["system"] = system
-        return result
+        pass
 
     def copy(self) -> "Prompt":
         """Create a deep copy of the prompt."""
@@ -138,14 +116,12 @@ class TokenInfo:
     @property
     def reduction(self) -> int:
         """Number of tokens reduced."""
-        return self.original_count - self.processed_count
+        pass
 
     @property
     def reduction_ratio(self) -> float:
         """Ratio of tokens reduced (0-1)."""
-        if self.original_count == 0:
-            return 0.0
-        return 1 - (self.processed_count / self.original_count)
+        pass
 
 
 @dataclass
@@ -187,7 +163,7 @@ class CompressionResult(ProcessingResult):
     @property
     def tokens_saved(self) -> int:
         """Number of tokens saved."""
-        return self.original_tokens - self.compressed_tokens
+        pass
 
 
 @dataclass
@@ -203,9 +179,7 @@ class EnhancementResult(ProcessingResult):
     @property
     def quality_improvement(self) -> float:
         """Quality score improvement."""
-        if self.original_quality and self.enhanced_quality:
-            return self.enhanced_quality.overall_score - self.original_quality.overall_score
-        return 0.0
+        pass
 
 
 @dataclass

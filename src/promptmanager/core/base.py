@@ -50,30 +50,11 @@ class BaseProcessor(ABC, Generic[T]):
 
         Uses asyncio to run the async process method.
         """
-        import asyncio
-
-        try:
-            loop = asyncio.get_event_loop()
-            if loop.is_running():
-                # If we're already in an async context, create a new loop
-                import concurrent.futures
-                with concurrent.futures.ThreadPoolExecutor() as executor:
-                    future = executor.submit(
-                        asyncio.run,
-                        self.process(prompt, **kwargs)
-                    )
-                    return future.result()
-            else:
-                return loop.run_until_complete(self.process(prompt, **kwargs))
-        except RuntimeError:
-            # No event loop exists, create one
-            return asyncio.run(self.process(prompt, **kwargs))
+        pass
 
     def _normalize_prompt(self, prompt: Union[str, Prompt]) -> Prompt:
         """Convert string to Prompt if needed."""
-        if isinstance(prompt, str):
-            return Prompt.from_text(prompt)
-        return prompt
+        pass
 
     def _measure_time(self, start_time: float) -> float:
         """Calculate elapsed time in milliseconds."""
@@ -123,10 +104,7 @@ class Compressor(BaseProcessor[CompressionResult]):
 
     def get_capabilities(self) -> Dict[str, Any]:
         """Return compressor capabilities and metadata."""
-        return {
-            "name": self.name,
-            "description": self.description,
-        }
+        pass
 
 
 class Enhancer(BaseProcessor[EnhancementResult]):

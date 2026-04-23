@@ -19,16 +19,7 @@ class QualityScore:
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
-        return {
-            "clarity": self.clarity_score,
-            "structure": self.structure_score,
-            "completeness": self.completeness_score,
-            "specificity": self.specificity_score,
-            "grammar": self.grammar_score,
-            "overall": self.overall_score,
-            "issues": self.issues,
-            "suggestions": self.suggestions,
-        }
+        pass
 
 
 class QualityScorer:
@@ -355,14 +346,4 @@ class QualityScorer:
 
         Returns dict with score differences.
         """
-        original_score = self.score(original)
-        enhanced_score = self.score(enhanced)
-
-        return {
-            "clarity_improvement": enhanced_score.clarity_score - original_score.clarity_score,
-            "structure_improvement": enhanced_score.structure_score - original_score.structure_score,
-            "completeness_improvement": enhanced_score.completeness_score - original_score.completeness_score,
-            "specificity_improvement": enhanced_score.specificity_score - original_score.specificity_score,
-            "grammar_improvement": enhanced_score.grammar_score - original_score.grammar_score,
-            "overall_improvement": enhanced_score.overall_score - original_score.overall_score,
-        }
+        pass

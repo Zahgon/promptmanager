@@ -69,22 +69,7 @@ class HybridCompressor(CompressionStrategy):
 
     def estimate_compression_ratio(self, text: str) -> float:
         """Estimate achievable compression ratio."""
-        content_type = self._detect_content_type(text)
-
-        # Get estimates from applicable strategies
-        estimates = []
-
-        estimates.append(self._lexical.estimate_compression_ratio(text))
-        estimates.append(self._statistical.estimate_compression_ratio(text))
-
-        if content_type == "code":
-            estimates.append(self._code.estimate_compression_ratio(text))
-
-        if self._has_semantic:
-            estimates.append(self._semantic.estimate_compression_ratio(text))
-
-        # Hybrid can often achieve better than individual strategies
-        return min(estimates) * 0.9
+        pass
 
     def _detect_content_type(self, text: str) -> str:
         """Detect content type from text."""
@@ -183,12 +168,4 @@ class HybridCompressor(CompressionStrategy):
 
     def get_capabilities(self) -> dict:
         """Return capabilities including available sub-strategies."""
-        return {
-            "name": self.name,
-            "description": self.description,
-            "supports_streaming": self.supports_streaming,
-            "requires_external_model": self.requires_external_model,
-            "sub_strategies": ["lexical", "statistical", "code"] +
-                            (["semantic"] if self._has_semantic else []),
-            "has_semantic": self._has_semantic,
-        }
+        pass

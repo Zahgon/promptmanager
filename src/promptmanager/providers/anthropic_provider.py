@@ -148,45 +148,7 @@ class AnthropicProvider(LLMProvider):
         **kwargs
     ) -> AsyncIterator[str]:
         """Stream a completion using Anthropic API."""
-        client = self._get_client()
-
-        system, converted_messages = self._convert_messages(messages)
-
-        request_data = {
-            "model": self._resolve_model(kwargs.get("model", self.config.model)),
-            "messages": converted_messages,
-            "max_tokens": kwargs.get("max_tokens", self.config.max_tokens),
-            "stream": True,
-        }
-
-        if system:
-            request_data["system"] = system
-
-        try:
-            async with client.stream(
-                "POST",
-                "/messages",
-                json=request_data
-            ) as response:
-                response.raise_for_status()
-                async for line in response.aiter_lines():
-                    if line.startswith("data: "):
-                        import json
-                        try:
-                            event = json.loads(line[6:])
-                            if event["type"] == "content_block_delta":
-                                delta = event.get("delta", {})
-                                if delta.get("type") == "text_delta":
-                                    yield delta.get("text", "")
-                        except (json.JSONDecodeError, KeyError):
-                            continue
-        except httpx.HTTPStatusError as e:
-            raise ProviderError(
-                f"Anthropic streaming error: {e.response.text}",
-                provider="anthropic",
-                status_code=e.response.status_code,
-                cause=e
-            )
+        pass
 
     def count_tokens(self, text: str) -> int:
         """
@@ -206,10 +168,8 @@ class AnthropicProvider(LLMProvider):
 
     @property
     def provider_name(self) -> str:
-        return "anthropic"
+        pass
 
     async def close(self) -> None:
         """Close the HTTP client."""
-        if self._client:
-            await self._client.aclose()
-            self._client = None
+        pass

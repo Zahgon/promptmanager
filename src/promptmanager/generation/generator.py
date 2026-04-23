@@ -252,7 +252,7 @@ class PromptGenerator:
         Returns:
             Rendered prompt string
         """
-        return self.template_engine.render(template_name, variables)
+        pass
 
     def generate_from_template_sync(
         self,
@@ -260,7 +260,7 @@ class PromptGenerator:
         variables: Dict[str, Any]
     ) -> str:
         """Synchronous version of generate_from_template."""
-        return asyncio.run(self.generate_from_template(template_name, variables))
+        pass
 
     async def quick_generate(
         self,
@@ -277,12 +277,11 @@ class PromptGenerator:
         Returns:
             Generated prompt string
         """
-        result = await self.generate(task=task, style=style)
-        return result.prompt
+        pass
 
     def quick_generate_sync(self, task: str, style: Optional[PromptStyle] = None) -> str:
         """Synchronous version of quick_generate."""
-        return asyncio.run(self.quick_generate(task, style))
+        pass
 
     def add_template(
         self,
@@ -300,15 +299,7 @@ class PromptGenerator:
             description: Template description
             required_variables: List of required variable names
         """
-        from .templates.engine import TemplateMetadata
-
-        metadata = TemplateMetadata(
-            name=name,
-            description=description,
-            required_variables=required_variables or [],
-        ) if description or required_variables else None
-
-        self.template_engine.add_template(name, content, metadata)
+        pass
 
     def list_templates(self) -> List[Dict[str, Any]]:
         """List all available templates."""

@@ -38,59 +38,7 @@ async def enhance_prompt(request: EnhanceRequest) -> EnhanceResponse:
     - **moderate**: Balanced improvements (recommended)
     - **aggressive**: Comprehensive rewriting
     """
-    start_time = time.time()
-
-    try:
-        # Validate mode
-        try:
-            mode = EnhancementMode(request.mode)
-        except ValueError:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Invalid mode: {request.mode}. "
-                       f"Valid options: rules_only, llm_only, hybrid, adaptive"
-            )
-
-        # Validate level
-        try:
-            level = EnhancementLevel(request.level)
-        except ValueError:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Invalid level: {request.level}. "
-                       f"Valid options: minimal, light, moderate, aggressive"
-            )
-
-        # Create enhancer (without LLM provider for API - rules only by default)
-        enhancer = PromptEnhancer()
-
-        # Enhance
-        result = await enhancer.enhance(
-            request.prompt,
-            mode=mode,
-            level=level
-        )
-
-        processing_time = (time.time() - start_time) * 1000
-
-        return EnhanceResponse(
-            success=True,
-            original_prompt=request.prompt,
-            enhanced_prompt=result.enhanced_prompt,
-            detected_intent=result.detected_intent.value if result.detected_intent else None,
-            intent_confidence=result.intent_confidence,
-            quality_score=result.final_quality.overall_score if result.final_quality else 0.0,
-            quality_improvement=result.quality_improvement,
-            applied_rules=result.applied_rules,
-            llm_enhanced=result.llm_enhanced,
-            suggestions=result.suggestions,
-            processing_time_ms=processing_time
-        )
-
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    pass
 
 
 @router.post(
@@ -138,14 +86,4 @@ async def analyze_prompt(request: AnalyzeRequest) -> AnalyzeResponse:
 @router.get("/rules")
 async def list_enhancement_rules() -> dict:
     """List all available enhancement rules."""
-    try:
-        enhancer = PromptEnhancer()
-        rules = enhancer.list_rules()
-
-        return {
-            "rules": rules,
-            "total": len(rules)
-        }
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    pass

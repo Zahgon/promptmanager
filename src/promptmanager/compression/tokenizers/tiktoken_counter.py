@@ -87,7 +87,7 @@ class TiktokenCounter(TokenCounter):
 
     def decode(self, tokens: List[int]) -> str:
         """Decode token IDs to text."""
-        return self._encoding.decode(tokens)
+        pass
 
     def count_messages(self, messages: List[dict]) -> int:
         """
@@ -99,34 +99,19 @@ class TiktokenCounter(TokenCounter):
         Returns:
             Total token count including message overhead
         """
-        # Token overhead per message varies by model
-        # This is an approximation for GPT-4 / GPT-3.5
-        tokens_per_message = 4  # <im_start>{role}\n{content}<im_end>\n
-        tokens_per_name = -1  # if name is present, role is omitted
-
-        total = 0
-        for message in messages:
-            total += tokens_per_message
-            for key, value in message.items():
-                total += self.count(str(value))
-                if key == "name":
-                    total += tokens_per_name
-
-        total += 3  # every reply is primed with <|im_start|>assistant
-
-        return total
+        pass
 
     @property
     def encoding_name(self) -> str:
         """Get the encoding name."""
-        return self._encoding.name
+        pass
 
     @classmethod
     def get_encoding_for_model(cls, model: str) -> str:
         """Get the encoding name for a model."""
-        return cls.MODEL_ENCODINGS.get(model, "cl100k_base")
+        pass
 
     @classmethod
     def list_supported_models(cls) -> List[str]:
         """List all supported models."""
-        return list(cls.MODEL_ENCODINGS.keys())
+        pass

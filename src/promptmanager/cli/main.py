@@ -79,54 +79,7 @@ def process(prompt, input_file, output_file, compress, do_enhance, validate, rat
 
         pm process "..." --ratio 0.5 --level aggressive -v
     """
-    import asyncio
-    from ..pipeline import process_prompt
-    from ..enhancement import EnhancementLevel
-
-    # Get prompt
-    if input_file:
-        with open(input_file) as f:
-            prompt = f.read()
-    elif not prompt:
-        prompt = click.get_text_stream("stdin").read()
-
-    if not prompt or not prompt.strip():
-        console.print("[red]Error:[/red] No prompt provided")
-        raise click.Abort()
-
-    async def run():
-        return await process_prompt(
-            prompt=prompt,
-            compress=compress,
-            enhance=do_enhance,
-            validate=validate,
-            compression_ratio=ratio,
-            enhancement_level=EnhancementLevel(level)
-        )
-
-    with console.status("[bold green]Processing..."):
-        result = asyncio.run(run())
-
-    # Output
-    if output_file:
-        with open(output_file, "w") as f:
-            f.write(result.output_text)
-        console.print(f"[green]Saved to:[/green] {output_file}")
-    else:
-        click.echo(result.output_text)
-
-    if verbose:
-        console.print(f"\n[bold]Pipeline Results:[/bold]")
-        console.print(f"  Success: {'[green]Yes[/green]' if result.success else '[red]No[/red]'}")
-        console.print(f"  Total Time: {result.total_duration_ms:.1f}ms")
-
-        if result.step_results:
-            console.print("\n[bold]Steps:[/bold]")
-            for step in result.step_results:
-                status = "[green]✓[/green]" if step.success else "[red]✗[/red]"
-                console.print(f"  {status} {step.step_name} ({step.duration_ms:.1f}ms)")
-                if step.error:
-                    console.print(f"      [red]Error:[/red] {step.error}")
+    pass
 
 
 @cli.command()
@@ -194,42 +147,13 @@ def serve(host, port, reload, workers):
 
         pm serve --port 8080 --reload
     """
-    console.print(f"[bold]Starting PromptManager API server...[/bold]")
-    console.print(f"  Host: {host}")
-    console.print(f"  Port: {port}")
-    console.print(f"  Workers: {workers}")
-    console.print(f"  Reload: {'Yes' if reload else 'No'}")
-    console.print(f"\n[dim]API docs available at http://{host}:{port}/docs[/dim]\n")
-
-    from ..api import run_server
-    run_server(host=host, port=port, reload=reload, workers=workers)
+    pass
 
 
 @cli.command()
 def info():
     """Show information about PromptManager."""
-    from rich.panel import Panel
-
-    info_text = """[bold]PromptManager[/bold] - Production-ready LLM Prompt Management
-
-[bold]Features:[/bold]
-  • [cyan]Compression[/cyan]: Reduce token count while preserving meaning
-  • [cyan]Enhancement[/cyan]: Improve prompt clarity and effectiveness
-  • [cyan]Generation[/cyan]: Create optimized prompts from task descriptions
-  • [cyan]Validation[/cyan]: Check for security and quality issues
-  • [cyan]Control[/cyan]: Version management and template library
-
-[bold]Deployment:[/bold]
-  • Python SDK: import promptmanager
-  • REST API: pm serve
-  • CLI: pm <command>
-
-[bold]Documentation:[/bold]
-  API Docs: http://localhost:8000/docs (when server running)
-  CLI Help: pm --help
-  Command Help: pm <command> --help"""
-
-    console.print(Panel(info_text, title="PromptManager v1.0.0", border_style="green"))
+    pass
 
 
 def main():

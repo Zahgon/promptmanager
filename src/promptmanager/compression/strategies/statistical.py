@@ -60,16 +60,7 @@ class StatisticalCompressor(CompressionStrategy):
 
     def estimate_compression_ratio(self, text: str) -> float:
         """Estimate achievable compression ratio."""
-        sentences = self._split_sentences(text)
-
-        if len(sentences) <= 2:
-            return 0.8  # Limited compression for short texts
-
-        # Estimate based on redundancy
-        redundancy = self._estimate_redundancy(sentences)
-
-        # Higher redundancy = more compression potential
-        return max(0.4, 0.9 - redundancy * 0.5)
+        pass
 
     def _split_sentences(self, text: str) -> List[str]:
         """Split text into sentences."""
@@ -227,22 +218,4 @@ class StatisticalCompressor(CompressionStrategy):
 
     def _estimate_redundancy(self, sentences: List[str]) -> float:
         """Estimate text redundancy using n-gram overlap."""
-        if len(sentences) <= 1:
-            return 0.0
-
-        all_ngrams = []
-        for sentence in sentences:
-            words = self._tokenize(sentence)
-            # Generate 2-grams and 3-grams
-            for n in [2, 3]:
-                for i in range(len(words) - n + 1):
-                    ngram = tuple(words[i:i+n])
-                    all_ngrams.append(ngram)
-
-        if not all_ngrams:
-            return 0.0
-
-        ngram_counts = Counter(all_ngrams)
-        repeated = sum(1 for count in ngram_counts.values() if count > 1)
-
-        return repeated / len(ngram_counts) if ngram_counts else 0.0
+        pass

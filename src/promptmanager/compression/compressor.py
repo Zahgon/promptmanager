@@ -74,19 +74,7 @@ class PromptCompressor(Compressor):
 
     def _init_strategies(self) -> None:
         """Initialize available compression strategies."""
-        self._strategies = {
-            StrategyType.LEXICAL: LexicalCompressor(),
-            StrategyType.STATISTICAL: StatisticalCompressor(),
-            StrategyType.CODE: CodeCompressor(),
-            StrategyType.HYBRID: HybridCompressor(),
-        }
-
-        # Try to load semantic compressor (optional dependency)
-        try:
-            from .strategies.semantic import SemanticCompressor
-            self._strategies[StrategyType.SEMANTIC] = SemanticCompressor()
-        except ImportError:
-            pass
+        pass
 
     async def process(
         self,
@@ -107,7 +95,7 @@ class PromptCompressor(Compressor):
         Returns:
             CompressionResult with compressed prompt and metrics
         """
-        return self.compress(prompt, target_ratio, preserve_instruction, **kwargs)
+        pass
 
     def compress(
         self,
@@ -235,18 +223,7 @@ class PromptCompressor(Compressor):
         Returns:
             Estimated compression ratio (0-1)
         """
-        if isinstance(prompt, str):
-            text = prompt
-        else:
-            text = prompt.text
-
-        # Get estimates from all strategies
-        estimates = {}
-        for strategy_type, compressor in self._strategies.items():
-            estimates[strategy_type.value] = compressor.estimate_compression_ratio(text)
-
-        # Return the best (lowest) estimate
-        return min(estimates.values())
+        pass
 
     def estimate_all_strategies(
         self,
@@ -261,15 +238,7 @@ class PromptCompressor(Compressor):
         Returns:
             Dictionary of strategy -> estimated ratio
         """
-        if isinstance(prompt, str):
-            text = prompt
-        else:
-            text = prompt.text
-
-        return {
-            strategy_type.value: compressor.estimate_compression_ratio(text)
-            for strategy_type, compressor in self._strategies.items()
-        }
+        pass
 
     def count_tokens(self, text: str, tokenizer: Optional[str] = None) -> int:
         """
@@ -289,17 +258,11 @@ class PromptCompressor(Compressor):
 
     def list_strategies(self) -> List[Dict[str, Any]]:
         """List all available strategies with their capabilities."""
-        return [
-            {
-                "name": strategy_type.value,
-                **compressor.get_capabilities()
-            }
-            for strategy_type, compressor in self._strategies.items()
-        ]
+        pass
 
     def list_tokenizers(self) -> List[str]:
         """List available tokenizers."""
-        return tokenizer_registry.list_available()
+        pass
 
     def _resolve_strategy(
         self,

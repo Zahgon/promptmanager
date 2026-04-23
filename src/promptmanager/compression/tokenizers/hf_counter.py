@@ -46,44 +46,26 @@ class HuggingFaceCounter(TokenCounter):
 
     def decode(self, tokens: List[int]) -> str:
         """Decode token IDs to text."""
-        return self._tokenizer.decode(tokens)
+        pass
 
     def count_with_special_tokens(self, text: str) -> int:
         """Count tokens including special tokens (BOS, EOS, etc.)."""
-        return len(self._tokenizer.encode(text, add_special_tokens=True))
+        pass
 
     def get_vocab_size(self) -> int:
         """Get the vocabulary size."""
-        return self._tokenizer.vocab_size
+        pass
 
     def tokenize(self, text: str) -> List[str]:
         """Get string tokens (not IDs)."""
-        return self._tokenizer.tokenize(text)
+        pass
 
     @property
     def model_name(self) -> str:
         """Get the model name."""
-        return self._model_name
+        pass
 
     @classmethod
     def list_common_models(cls) -> List[str]:
         """List commonly used models."""
-        return [
-            "gpt2",
-            "gpt2-medium",
-            "gpt2-large",
-            "gpt2-xl",
-            "meta-llama/Llama-2-7b-hf",
-            "meta-llama/Llama-2-13b-hf",
-            "meta-llama/Llama-2-70b-hf",
-            "mistralai/Mistral-7B-v0.1",
-            "mistralai/Mixtral-8x7B-v0.1",
-            "google/gemma-2b",
-            "google/gemma-7b",
-            "Qwen/Qwen-7B",
-            "bigscience/bloom-560m",
-            "EleutherAI/gpt-neo-125m",
-            "EleutherAI/gpt-neo-1.3B",
-            "EleutherAI/gpt-neo-2.7B",
-            "EleutherAI/gpt-j-6B",
-        ]
+        pass

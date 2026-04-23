@@ -24,47 +24,7 @@ async def compress_prompt(request: CompressRequest) -> CompressResponse:
     - **code**: Optimized for code-heavy prompts
     - **hybrid**: Adaptive multi-strategy (recommended)
     """
-    start_time = time.time()
-
-    try:
-        # Validate strategy
-        try:
-            strategy = StrategyType(request.strategy)
-        except ValueError:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Invalid strategy: {request.strategy}. "
-                       f"Valid options: lexical, statistical, code, hybrid"
-            )
-
-        # Create compressor
-        compressor = PromptCompressor(model=request.model or "gpt-4")
-
-        # Compress
-        result = await compressor.compress(
-            request.prompt,
-            target_ratio=request.target_ratio,
-            strategy=strategy,
-            preserve_code=request.preserve_code
-        )
-
-        processing_time = (time.time() - start_time) * 1000
-
-        return CompressResponse(
-            success=True,
-            original_prompt=request.prompt,
-            compressed_prompt=result.compressed_text,
-            original_tokens=result.original_tokens,
-            compressed_tokens=result.compressed_tokens,
-            compression_ratio=result.compression_ratio,
-            strategy_used=result.strategy_used,
-            processing_time_ms=processing_time
-        )
-
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    pass
 
 
 @router.post("/estimate")
@@ -74,23 +34,7 @@ async def estimate_compression(request: CompressRequest) -> dict:
 
     Returns expected token counts and compression ratio.
     """
-    try:
-        compressor = PromptCompressor(model=request.model or "gpt-4")
-
-        estimate = await compressor.estimate_compression(
-            request.prompt,
-            target_ratio=request.target_ratio
-        )
-
-        return {
-            "original_tokens": estimate["original_tokens"],
-            "estimated_tokens": estimate["estimated_tokens"],
-            "estimated_ratio": estimate["estimated_ratio"],
-            "recommended_strategy": estimate["recommended_strategy"]
-        }
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    pass
 
 
 @router.post("/tokens")

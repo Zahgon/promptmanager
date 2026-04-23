@@ -105,40 +105,7 @@ class OpenAIProvider(LLMProvider):
         **kwargs
     ) -> AsyncIterator[str]:
         """Stream a completion using OpenAI API."""
-        client = self._get_client()
-
-        request_data = {
-            "model": kwargs.get("model", self.config.model),
-            "messages": messages,
-            "temperature": kwargs.get("temperature", self.config.temperature),
-            "max_tokens": kwargs.get("max_tokens", self.config.max_tokens),
-            "stream": True,
-        }
-
-        try:
-            async with client.stream(
-                "POST",
-                "/chat/completions",
-                json=request_data
-            ) as response:
-                response.raise_for_status()
-                async for line in response.aiter_lines():
-                    if line.startswith("data: ") and line != "data: [DONE]":
-                        import json
-                        try:
-                            chunk = json.loads(line[6:])
-                            delta = chunk["choices"][0]["delta"]
-                            if "content" in delta and delta["content"]:
-                                yield delta["content"]
-                        except (json.JSONDecodeError, KeyError):
-                            continue
-        except httpx.HTTPStatusError as e:
-            raise ProviderError(
-                f"OpenAI streaming error: {e.response.text}",
-                provider="openai",
-                status_code=e.response.status_code,
-                cause=e
-            )
+        pass
 
     def count_tokens(self, text: str) -> int:
         """Count tokens using tiktoken."""
@@ -163,10 +130,8 @@ class OpenAIProvider(LLMProvider):
 
     @property
     def provider_name(self) -> str:
-        return "openai"
+        pass
 
     async def close(self) -> None:
         """Close the HTTP client."""
-        if self._client:
-            await self._client.aclose()
-            self._client = None
+        pass

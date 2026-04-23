@@ -382,14 +382,7 @@ Only output the JSON, no explanation."""
         options: Optional[List[str]] = None
     ) -> SlotDefinition:
         """Create a slot definition."""
-        return SlotDefinition(
-            name=name,
-            slot_type=slot_type,
-            description=description,
-            required=required,
-            default=default,
-            options=options
-        )
+        pass
 
 
 # Predefined slot definitions for common templates

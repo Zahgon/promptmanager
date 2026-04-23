@@ -78,27 +78,15 @@ class TokenizerRegistry:
 
     def list_available(self) -> List[str]:
         """List available tokenizer names."""
-        available = list(self._counters.keys())
-
-        # Add known tokenizers that can be loaded
-        known = [
-            "gpt-4", "gpt-4-turbo", "gpt-4o", "gpt-3.5-turbo",
-            "gpt2", "simple"
-        ]
-
-        for name in known:
-            if name not in available:
-                available.append(name)
-
-        return sorted(available)
+        pass
 
     def clear_cache(self) -> None:
         """Clear cached tokenizer instances."""
-        self._counters.clear()
+        pass
 
     def is_loaded(self, name: str) -> bool:
         """Check if a tokenizer is loaded."""
-        return name in self._counters
+        pass
 
 
 # Global registry instance

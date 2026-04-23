@@ -72,12 +72,7 @@ class CompressionStrategy(ABC):
 
     def get_capabilities(self) -> Dict[str, Any]:
         """Return strategy capabilities and metadata."""
-        return {
-            "name": self.name,
-            "description": self.description,
-            "supports_streaming": self.supports_streaming,
-            "requires_external_model": self.requires_external_model,
-        }
+        pass
 
     def _should_preserve(self, text: str, patterns: List[str]) -> bool:
         """Check if text matches any preservation patterns."""
